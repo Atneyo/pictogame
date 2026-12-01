@@ -105,7 +105,7 @@ class  ApiControllerTest {
     void getWords_returnsRequestedPageAsJson() throws Exception {
         // Prepare
         when(wordService.getWords(2, 5))
-                .thenReturn(new WordPageResponse(4, 2, List.of(new WordResponse(11L, "chat"))));
+                .thenReturn(new WordPageResponse(4, 2, 19, List.of(new WordResponse(11L, "chat"))));
 
         // Execute
         mockMvc.perform(get("/api/words").param("page", "2").param("size", "5"))
@@ -113,6 +113,7 @@ class  ApiControllerTest {
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$.nbOfPages").value(4))
                 .andExpect(jsonPath("$.pageNb").value(2))
+                .andExpect(jsonPath("$.nbOfWords").value(19))
                 .andExpect(jsonPath("$.words.length()").value(1))
                 .andExpect(jsonPath("$.words[0].id").value(11))
                 .andExpect(jsonPath("$.words[0].label").value("chat"));
@@ -125,13 +126,14 @@ class  ApiControllerTest {
     void getWords_withoutPaginationParameters_usesDefaults() throws Exception {
         // Prepare
         when(wordService.getWords(WordConstants.DEFAULT_PAGE, WordConstants.DEFAULT_PAGE_SIZE))
-                .thenReturn(new WordPageResponse(0, WordConstants.DEFAULT_PAGE, List.of()));
+                .thenReturn(new WordPageResponse(0, WordConstants.DEFAULT_PAGE, 19, List.of()));
 
         // Execute
         mockMvc.perform(get("/api/words"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.nbOfPages").value(0))
                 .andExpect(jsonPath("$.pageNb").value(WordConstants.DEFAULT_PAGE))
+                .andExpect(jsonPath("$.nbOfWords").value(19))
                 .andExpect(jsonPath("$.words").isEmpty());
 
         // Control

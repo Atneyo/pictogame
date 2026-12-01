@@ -50,6 +50,7 @@ class PictogameApplicationIT extends MySqlIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.nbOfPages").value(org.hamcrest.Matchers.greaterThanOrEqualTo(15)))
                 .andExpect(jsonPath("$.pageNb").value(1))
+                .andExpect(jsonPath("$.nbOfWords").value(org.hamcrest.Matchers.greaterThanOrEqualTo(15)))
                 .andExpect(jsonPath("$.words.length()").value(2))
                 .andExpect(jsonPath("$.words[0].id").isNumber())
                 .andExpect(jsonPath("$.words[0].label").isString());
