@@ -3,9 +3,11 @@
   justify-content: space-evenly;
   /* align-items: center; */
   gap: 1.25rem;
+  height: 100vh;
+  overflow: hidden;
 }
 
-.leftPart {
+.addWordPart {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -14,10 +16,13 @@
   gap: 1.25rem;
 }
 
-.rightPart {
+.wordListPart {
+  display: flex;
+  flex-direction: column;
   max-width: 30%;
   flex-grow: 1;
   flex-wrap: wrap;
+  gap: 1.25rem;
 }
 
 .intro {

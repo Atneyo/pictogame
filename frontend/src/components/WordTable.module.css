@@ -1,0 +1,76 @@
+.listPage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: auto;
+    height: 100%;
+    min-height: 0;
+}
+
+.tableContainer {
+    flex: 1;
+    min-height: 0;
+
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius);
+
+    overflow: hidden;
+}
+
+.tableContainer table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border-radius: var(--radius);
+}
+
+.tableContainer thead {
+    background-color: var(--color-accent);
+}
+
+.headLabel {
+    color: var(--color-on-accent);
+}
+
+.tableContainer th {
+    padding: 12px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.tableContainer tbody {
+    display: block;
+    height: 400px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.tableContainer thead tr,
+.tableContainer tbody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.tableContainer td {
+    padding: 12px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.tableContainer tbody tr:nth-child(even) {
+    background-color: var(--color-surface-soft);
+}
+
+.tableContainer tbody tr:nth-child(odd) {
+    background-color: var(--color-surface);
+}
+
+.changePageInformation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 12px 0;
+    flex-shrink: 0;
+}

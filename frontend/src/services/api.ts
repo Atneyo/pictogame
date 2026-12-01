@@ -1,4 +1,5 @@
 import type { Word } from "../types/word.ts";
+import type { WordPage } from "../types/wordPage.ts";
 import { ApiError, toApiError } from "./ApiError.ts";
 
 // Relative path on purpose: in dev the Vite proxy forwards /api to the backend
@@ -36,6 +37,15 @@ export function getRandomWords(count?: number, signal?: AbortSignal): Promise<Wo
   }
   const query = params.size > 0 ? `?${params}` : "";
   return request<Word[]>(`/words/random${query}`, { signal });
+}
+
+export function getWords(page: number, size?: number, signal?: AbortSignal): Promise<WordPage> {
+  const params = new URLSearchParams();
+  params.set("page",String(page));
+  if (size !== undefined) {
+    params.set("size",String(size));
+  }
+  return request<WordPage>(`/words?${params}`, { signal })
 }
 
 export function addWord(label: string): Promise<Word> {

@@ -3,26 +3,34 @@ import { addWord } from "../services/api";
 import Button from "./../components/Button";
 import styles from "./AddWordPage.module.css";
 import { getErrorMessage } from "../services/errorMessages";
+import WordTable from "../components/WordTable";
+import { useWordsPage } from "../hooks/useWordsPage";
+
+export const WORD_PAGE_SIZE = 20;
 
 export default function AddWordPage() {
   const [word, setWord] = useState("");
   const [lastWordAdded, setLastWordAdded] = useState("");
-  const [error, setError] = useState("");
+  const [errorAddWord, setErrorAddWord] = useState("");
   const wordId = useId();
 
+  const [page, setPage] = useState(0);
+  const { words, nbOfPages, nbOfWords, errorWordsPage, isLoading, reload } = useWordsPage(page, WORD_PAGE_SIZE);
+
   async function newWord() {
-    setError("");
+    setErrorAddWord("");
     try {
       const wordAdded = await addWord(word);
       setLastWordAdded(wordAdded.label);
+      reload();
     } catch (e) {
-      setError(getErrorMessage(e));
+      setErrorAddWord(getErrorMessage(e));
     }
   }
 
   return (
     <section className={styles.page}>
-      <div className={styles.leftPart}>
+      <div className={styles.addWordPart}>
         <h1>Ajouter un mot</h1>
         <p className={styles.intro}>
           Ecrivez un mot puis ajoutez le à la liste de mots disponibles pour les dictées. Visualisez
@@ -41,9 +49,9 @@ export default function AddWordPage() {
               onChange={(e) => setWord(e.target.value)}
             />
           </div>
-          {error && (
+          {errorAddWord && (
             <p className={styles.error} role="alert">
-              {error}
+              {errorAddWord}
             </p>
           )}
           <Button onClick={() => newWord()}>Ajouter</Button>
@@ -51,11 +59,19 @@ export default function AddWordPage() {
         {lastWordAdded && <p>Dernier mot ajouté : {lastWordAdded}.</p>}
         {/* // ajouter les trois derniers mots ? */}
       </div>
-      <div className={styles.rightPart}>
-        <p>
-          // nombre total de mots // Bouton afficher la liste des mots/ cacher la liste des mots //
-          liste des mots
-        </p>
+      <div className={styles.wordListPart}>
+        <h2>Liste des mots</h2>
+        <p>Nombre de mots : {nbOfWords}.</p>
+        <div>
+          {words.length != 0 && (
+          <WordTable nbOfPages={nbOfPages} page={page} words={words} isLoading={isLoading} changePage={setPage}></WordTable>
+          )}
+        </div>
+        {errorWordsPage && (
+          <p className={styles.error} role="alert">
+              {errorWordsPage}
+            </p>
+        )}
       </div>
     </section>
   );
