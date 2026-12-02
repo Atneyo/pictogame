@@ -26,6 +26,7 @@ export default function AddWordPage() {
       const wordAdded = await addWord(word);
       setLastWordAdded(wordAdded.label);
       reload();
+      setWord("");
     } catch (e) {
       setErrorAddWord(getErrorMessage(e));
     }
@@ -39,7 +40,7 @@ export default function AddWordPage() {
           Ecrivez un mot puis ajoutez le à la liste de mots disponibles pour les dictées. Visualisez
           la liste des mots disponibles sur la droite.
         </p>
-        <div className={styles.addWordBox}>
+        <form className={styles.addWordBox}>
           <div>
             <label className={styles.wordLabel} htmlFor={wordId}>
               Mot à ajouter
@@ -58,7 +59,7 @@ export default function AddWordPage() {
             </p>
           )}
           <Button onClick={() => newWord()}>Ajouter</Button>
-        </div>
+        </form>
         {lastWordAdded && <p>Dernier mot ajouté : {lastWordAdded}.</p>}
         {/* // ajouter les trois derniers mots ? */}
       </div>
