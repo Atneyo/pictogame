@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useState, type SyntheticEvent } from "react";
 import { addWord } from "../services/api";
 import Button from "./../components/Button";
 import styles from "./AddWordPage.module.css";
@@ -15,20 +15,25 @@ export default function AddWordPage() {
   const wordId = useId();
 
   const [page, setPage] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { words, nbOfPages, nbOfWords, errorWordsPage, isLoading, reload } = useWordsPage(
     page,
     WORD_PAGE_SIZE,
   );
 
-  async function newWord() {
+  async function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
+    event?.preventDefault();
     setErrorAddWord("");
+    setIsSubmitting(true);
     try {
       const wordAdded = await addWord(word);
       setLastWordAdded(wordAdded.label);
-      reload();
       setWord("");
+      reload();
     } catch (e) {
       setErrorAddWord(getErrorMessage(e));
+    } finally {
+      setIsSubmitting(false);
     }
   }
 
@@ -40,7 +45,7 @@ export default function AddWordPage() {
           Ecrivez un mot puis ajoutez le à la liste de mots disponibles pour les dictées. Visualisez
           la liste des mots disponibles sur la droite.
         </p>
-        <form className={styles.addWordBox}>
+        <form onSubmit={handleSubmit} className={styles.addWordBox}>
           <div>
             <label className={styles.wordLabel} htmlFor={wordId}>
               Mot à ajouter
@@ -58,7 +63,9 @@ export default function AddWordPage() {
               {errorAddWord}
             </p>
           )}
-          <Button onClick={() => newWord()}>Ajouter</Button>
+          <Button type="submit" disabled={isSubmitting}>
+            Ajouter
+          </Button>
         </form>
         {lastWordAdded && <p>Dernier mot ajouté : {lastWordAdded}.</p>}
         {/* // ajouter les trois derniers mots ? */}
