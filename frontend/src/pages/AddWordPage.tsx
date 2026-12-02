@@ -73,17 +73,15 @@ export default function AddWordPage() {
       <div className={styles.wordListPart}>
         <h2>Liste des mots</h2>
         <p>Nombre de mots : {nbOfWords}.</p>
-        <div>
-          {words.length != 0 && (
-            <WordTable
-              nbOfPages={nbOfPages}
-              page={page}
-              words={words}
-              isLoading={isLoading}
-              changePage={setPage}
-            ></WordTable>
-          )}
-        </div>
+        {words.length != 0 && (
+          <WordTable
+            nbOfPages={nbOfPages}
+            page={page}
+            words={words}
+            isLoading={isLoading}
+            changePage={setPage}
+          ></WordTable>
+        )}
         {errorWordsPage && (
           <p className={styles.error} role="alert">
             {errorWordsPage}

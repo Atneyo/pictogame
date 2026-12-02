@@ -18,10 +18,10 @@ export default function WordTable({
   isLoading,
   changePage,
 }: WordTableProps) {
-  const tbodyRef = useRef<HTMLTableSectionElement>(null);
+  const scrollRef = useRef<HTMLTableSectionElement>(null);
 
   useEffect(() => {
-    tbodyRef.current?.scrollTo({
+    scrollRef.current?.scrollTo({
       top: 0,
       behavior: "instant",
     });
@@ -30,13 +30,13 @@ export default function WordTable({
   return (
     <div className={styles.listPage}>
       <div className={styles.tableContainer}>
-        <table>
+        <table className={styles.table}>
           <thead>
             <tr>
-              <th className={styles.headLabel}>Mot</th>
+              <th scope="col">Mot</th>
             </tr>
           </thead>
-          <tbody ref={tbodyRef}>
+          <tbody ref={scrollRef}>
             {words.map((w) => (
               <tr key={w.id}>
                 <td>{w.label}</td>
@@ -45,7 +45,7 @@ export default function WordTable({
           </tbody>
         </table>
       </div>
-      <div className={styles.changePageInformation}>
+      <div className={styles.pagination}>
         <Button size="small" disabled={page <= 0 || isLoading} onClick={() => changePage(page - 1)}>
           {"<"}
         </Button>

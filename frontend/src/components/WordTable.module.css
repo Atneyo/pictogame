@@ -1,76 +1,110 @@
 .listPage {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  overflow: auto;
-  height: 100%;
+  flex: 1 1 0;
   min-height: 0;
 }
 
 .tableContainer {
-  flex: 1;
-  min-height: 0;
-
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 10rem;
   border: 2px solid var(--color-accent);
   border-radius: var(--radius);
-
   overflow: hidden;
+  transition: opacity 0.15s;
 }
 
-.tableContainer table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-  border-radius: var(--radius);
+.tableContainer[aria-busy="true"] {
+  opacity: 0.6;
 }
 
-.tableContainer thead {
-  background-color: var(--color-accent);
+/* The table becomes a column: fixed header on top, body filling the rest */
+.table {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
 }
 
-.headLabel {
-  color: var(--color-on-accent);
-}
-
-.tableContainer th {
-  padding: 12px;
-  text-align: center;
-  font-weight: 600;
-}
-
-.tableContainer tbody {
+.table thead,
+.table tbody {
   display: block;
-  height: 400px;
-  overflow-y: auto;
-  overflow-x: hidden;
+  /* Reserves the scrollbar's width on both, so header and rows stay aligned
+     (has no effect with overlay scrollbars, which take no space anyway) */
+  scrollbar-gutter: stable;
 }
 
-.tableContainer thead tr,
-.tableContainer tbody tr {
+.table thead {
+  flex-shrink: 0;
+  overflow-y: hidden;
+  background: var(--color-accent);
+}
+
+.table tbody {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Each row is a real table again, so the cells keep their normal layout */
+.table tr {
   display: table;
   width: 100%;
   table-layout: fixed;
 }
 
-.tableContainer td {
-  padding: 12px;
+.table th {
+  padding: 0.75rem;
+  color: var(--color-on-accent);
+  font-weight: 600;
   text-align: center;
-  vertical-align: middle;
 }
 
-.tableContainer tbody tr:nth-child(even) {
-  background-color: var(--color-surface-soft);
+.table td {
+  padding: 0.75rem;
+  text-align: center;
+  overflow-wrap: anywhere; /* a very long word wraps instead of overflowing */
 }
 
-.tableContainer tbody tr:nth-child(odd) {
+.table tbody tr:nth-child(odd) {
   background-color: var(--color-surface);
 }
 
-.changePageInformation {
+.table tbody tr:nth-child(even) {
+  background-color: var(--color-surface-soft);
+}
+
+/* ...keep .pagination and .srOnly from the previous version */
+
+@media (max-width: 56rem) {
+  .listPage {
+    flex: none;
+  }
+
+  /* Stacked layout: no space to fill, so the table gets a maximum height instead */
+  .tableContainer {
+    flex: none;
+    min-height: 0;
+    max-height: min(24rem, 60dvh);
+  }
+
+  .table,
+  .table tbody {
+    flex: 1 1 auto;
+  }
+}
+
+/* Stays at the bottom of the visible area even when the page itself scrolls */
+.pagination {
+  position: sticky;
+  bottom: 0;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  padding: 12px 0;
-  flex-shrink: 0;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  background: var(--color-bg); /* hides the rows passing under it */
 }
