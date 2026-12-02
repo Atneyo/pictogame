@@ -41,11 +41,11 @@ export function getRandomWords(count?: number, signal?: AbortSignal): Promise<Wo
 
 export function getWords(page: number, size?: number, signal?: AbortSignal): Promise<WordPage> {
   const params = new URLSearchParams();
-  params.set("page",String(page));
+  params.set("page", String(page));
   if (size !== undefined) {
-    params.set("size",String(size));
+    params.set("size", String(size));
   }
-  return request<WordPage>(`/words?${params}`, { signal })
+  return request<WordPage>(`/words?${params}`, { signal });
 }
 
 export function addWord(label: string): Promise<Word> {

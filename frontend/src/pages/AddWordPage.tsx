@@ -15,7 +15,10 @@ export default function AddWordPage() {
   const wordId = useId();
 
   const [page, setPage] = useState(0);
-  const { words, nbOfPages, nbOfWords, errorWordsPage, isLoading, reload } = useWordsPage(page, WORD_PAGE_SIZE);
+  const { words, nbOfPages, nbOfWords, errorWordsPage, isLoading, reload } = useWordsPage(
+    page,
+    WORD_PAGE_SIZE,
+  );
 
   async function newWord() {
     setErrorAddWord("");
@@ -64,13 +67,19 @@ export default function AddWordPage() {
         <p>Nombre de mots : {nbOfWords}.</p>
         <div>
           {words.length != 0 && (
-          <WordTable nbOfPages={nbOfPages} page={page} words={words} isLoading={isLoading} changePage={setPage}></WordTable>
+            <WordTable
+              nbOfPages={nbOfPages}
+              page={page}
+              words={words}
+              isLoading={isLoading}
+              changePage={setPage}
+            ></WordTable>
           )}
         </div>
         {errorWordsPage && (
           <p className={styles.error} role="alert">
-              {errorWordsPage}
-            </p>
+            {errorWordsPage}
+          </p>
         )}
       </div>
     </section>
