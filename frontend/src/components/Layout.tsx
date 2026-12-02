@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
-import { Link, Outlet, useLocation } from "react-router";
+import { Outlet, useLocation } from "react-router";
+import Header from "./Header";
 import styles from "./Layout.module.css";
 
 export default function Layout() {
@@ -12,11 +13,7 @@ export default function Layout() {
 
   return (
     <div className={styles.layout}>
-      <header className={styles.header}>
-        <Link to="/" className={styles.brand}>
-          Pictogame
-        </Link>
-      </header>
+      <Header />
       <main className={styles.main}>
         {/* The current page is rendered here */}
         <Outlet />
