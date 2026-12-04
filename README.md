@@ -1,6 +1,6 @@
-# Pictogame
+# DictationGame
 
-Pictogame is a companion app for the Pictorush board game. It removes the need for a player to act as playmaker during a round. The current version retrieves a random list of words and reads them aloud as a paced dictation, while showing the active word on screen.
+DictationGame is a companion app for the Pictorush board game. It removes the need for a player to act as playmaker during a round. The current version retrieves a random list of words and reads them aloud as a paced dictation, while showing the active word on screen.
 
 ## Table of contents
 

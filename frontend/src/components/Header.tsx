@@ -68,7 +68,7 @@ export default function Header() {
         </nav>
       </div>
       <Link to="/" className={styles.brand}>
-        Pictogame
+        DictationGame
       </Link>
     </header>
   );
