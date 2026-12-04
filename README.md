@@ -85,6 +85,10 @@ docker compose down -v
 
 ![Dictation in progress](screens/dictationPage_reading.png)
 
+### Words Manager
+
+![Add word and see all words](screens/wordsManagerPage.png)
+
 ## Code structure
 
 ```text
